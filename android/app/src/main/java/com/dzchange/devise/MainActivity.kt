@@ -4,6 +4,7 @@ import android.annotation.SuppressLint
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
+import android.webkit.JavascriptInterface
 import android.webkit.WebResourceRequest
 import android.webkit.WebResourceResponse
 import android.webkit.WebView
@@ -56,6 +57,7 @@ class MainActivity : AppCompatActivity() {
                 return true
             }
         }
+        web.addJavascriptInterface(Bridge(), "DZApp")
         if (savedInstanceState == null) web.loadUrl(START_URL) else web.restoreState(savedInstanceState)
 
         onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
@@ -65,6 +67,18 @@ class MainActivity : AppCompatActivity() {
         })
 
         Ads.start(this, findViewById<FrameLayout>(R.id.banner))
+    }
+
+    /** Fonctions appelées par la page (index.html). Seule la page locale de l'appli est chargée dans la WebView. */
+    inner class Bridge {
+        @JavascriptInterface
+        fun adBreak() = runOnUiThread { Ads.adBreak(this@MainActivity) }
+
+        @JavascriptInterface
+        fun share(text: String) = runOnUiThread {
+            val send = Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, text)
+            runCatching { startActivity(Intent.createChooser(send, null)) }
+        }
     }
 
     override fun onSaveInstanceState(outState: Bundle) {

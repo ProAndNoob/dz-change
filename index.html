@@ -149,6 +149,7 @@ footer { font-size: 12px; color: var(--muted); display: flex; flex-direction: co
     <div class="actions">
       <button class="primary" id="copyBtn" type="button"></button>
       <button class="ghost" id="resetBtn" type="button"></button>
+      <button class="ghost" id="shareBtn" type="button"></button>
     </div>
   </section>
 
@@ -200,7 +201,8 @@ footer { font-size: 12px; color: var(--muted); display: flex; flex-direction: co
       tag: "Convertisseur de devises en dinar algérien",
       off: "Taux officiel", par: "Marché parallèle",
       conv: "Convertir", amount: "Montant", from: "De", to: "Vers",
-      copy: "Copier le résultat", reset: "Remettre à zéro",
+      copy: "Copier le résultat", reset: "Remettre à zéro", share: "Partager l'application",
+      shareMsg: "J'utilise DZ Change Devise pour convertir euro, dollar… en dinar algérien (officiel et Square). Gratuit : ",
       board: "Taux officiels du jour (DA pour 1 unité)",
       boardPar: "Square : achat / vente (DA pour 1 unité)",
       buy: "Achat", sell: "Vente",
@@ -220,7 +222,8 @@ footer { font-size: 12px; color: var(--muted); display: flex; flex-direction: co
       tag: "محوّل العملات مقابل الدينار الجزائري",
       off: "السعر الرسمي", par: "السوق الموازية",
       conv: "تحويل", amount: "المبلغ", from: "من", to: "إلى",
-      copy: "نسخ النتيجة", reset: "إعادة التعيين",
+      copy: "نسخ النتيجة", reset: "إعادة التعيين", share: "شارك التطبيق",
+      shareMsg: "أستعمل DZ Change Devise لتحويل الأورو والدولار… إلى الدينار الجزائري (الرسمي والسكوار). مجاني: ",
       board: "الأسعار الرسمية اليوم (دج مقابل وحدة واحدة)",
       boardPar: "السكوار: شراء / بيع (دج مقابل وحدة واحدة)",
       buy: "شراء", sell: "بيع",
@@ -353,7 +356,7 @@ footer { font-size: 12px; color: var(--muted); display: flex; flex-direction: co
     $("mOff").textContent = t("off"); $("mPar").textContent = t("par");
     $("convTitle").textContent = t("conv");
     $("amountLab").textContent = t("amount"); $("fromLab").textContent = t("from"); $("toLab").textContent = t("to");
-    $("copyBtn").textContent = t("copy"); $("resetBtn").textContent = t("reset");
+    $("copyBtn").textContent = t("copy"); $("resetBtn").textContent = t("reset"); $("shareBtn").textContent = t("share");
     $("editSum").textContent = t("editSum"); $("editHint").textContent = t("editHint");
     $("hOff").textContent = t("hOff"); $("hBuy").textContent = t("hBuy"); $("hSell").textContent = t("hSell");
     $("defaultsBtn").textContent = t("defaults");
@@ -477,13 +480,25 @@ footer { font-size: 12px; color: var(--muted); display: flex; flex-direction: co
   $("amount").addEventListener("input", function (e) { S.amount = e.target.value; renderAll(); });
   $("from").addEventListener("change", function (e) { S.from = e.target.value; renderAll(); });
   $("to").addEventListener("change", function (e) { S.to = e.target.value; renderAll(); });
+  /* Application Android : pause naturelle après une action terminée, l'appli peut y placer
+     une publicité plein écran (au plus une toutes les quelques minutes, décidé côté Android). */
+  function adBreak(delay) {
+    setTimeout(function () { try { if (window.DZApp) window.DZApp.adBreak(); } catch (e) {} }, delay || 0);
+  }
+  var APP_LINK = "https://github.com/ProAndNoob/dz-change/releases/download/latest/DZChange.apk";
+  $("shareBtn").addEventListener("click", function () {
+    var msg = t("shareMsg") + APP_LINK;
+    try { if (window.DZApp) { window.DZApp.share(msg); return; } } catch (e) {}
+    if (navigator.share) { navigator.share({ text: msg }).catch(function () {}); return; }
+    copyText(msg);
+  });
   $("swap").addEventListener("click", function () {
     var a = S.from; S.from = S.to; S.to = a;
-    $("from").value = S.from; $("to").value = S.to; renderAll();
+    $("from").value = S.from; $("to").value = S.to; renderAll(); adBreak(400);
   });
   $("marketSeg").addEventListener("click", function (e) {
     var b = e.target.closest("button"); if (!b) return;
-    S.market = b.getAttribute("data-m"); save(); renderAll();
+    S.market = b.getAttribute("data-m"); save(); renderAll(); adBreak(400);
   });
   $("langBtn").addEventListener("click", function () {
     S.lang = S.lang === "fr" ? "ar" : "fr"; save(); renderStatic();
@@ -491,10 +506,11 @@ footer { font-size: 12px; color: var(--muted); display: flex; flex-direction: co
   $("copyBtn").addEventListener("click", function () {
     var r = resultText();
     copyText(nf(r.amt, 2) + " " + S.from + " = " + nf(r.out, 2) + " " + S.to + " (" + mkLabel() + ") · DZ Change Devise");
+    adBreak(1200);
   });
   $("resetBtn").addEventListener("click", function () {
     S.amount = "1"; S.from = "EUR"; S.to = "DZD"; $("amount").value = "1";
-    $("from").value = S.from; $("to").value = S.to; renderAll();
+    $("from").value = S.from; $("to").value = S.to; renderAll(); adBreak(400);
   });
   $("defaultsBtn").addEventListener("click", function () {
     S.rates = clone(DEFAULTS); S.updated = DEFAULT_DATE; S.touched = clone(CONFIRMED); S.edits = { off: {}, par: {}, parb: {} }; save(); renderEditRows(); renderAll(); toast(t("restored"));
