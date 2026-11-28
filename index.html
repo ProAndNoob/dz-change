@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DZ Change Devise</title>
+<title>Change de devise · صرف العملات</title>
 <meta name="theme-color" content="#0B6B3A">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
@@ -110,7 +110,7 @@ footer { font-size: 12px; color: var(--muted); display: flex; flex-direction: co
     <div class="brand">
       <div class="logo" aria-hidden="true">DZ</div>
       <div>
-        <h1 id="appName">DZ Change Devise</h1>
+        <h1 id="appName">Change de devise</h1>
         <p class="tag" id="tagline"></p>
       </div>
     </div>
@@ -202,7 +202,7 @@ footer { font-size: 12px; color: var(--muted); display: flex; flex-direction: co
       off: "Taux officiel", par: "Marché parallèle",
       conv: "Convertir", amount: "Montant", from: "De", to: "Vers",
       copy: "Copier le résultat", reset: "Remettre à zéro", share: "Partager l'application",
-      shareMsg: "J'utilise DZ Change Devise pour convertir euro, dollar… en dinar algérien (officiel et Square). Gratuit : ",
+      shareMsg: "J'utilise l'appli Change de devise pour convertir euro, dollar… en dinar algérien (officiel et Square). Gratuit : ",
       board: "Taux officiels du jour (DA pour 1 unité)",
       boardPar: "Square : achat / vente (DA pour 1 unité)",
       buy: "Achat", sell: "Vente",
@@ -223,7 +223,7 @@ footer { font-size: 12px; color: var(--muted); display: flex; flex-direction: co
       off: "السعر الرسمي", par: "السوق الموازية",
       conv: "تحويل", amount: "المبلغ", from: "من", to: "إلى",
       copy: "نسخ النتيجة", reset: "إعادة التعيين", share: "شارك التطبيق",
-      shareMsg: "أستعمل DZ Change Devise لتحويل الأورو والدولار… إلى الدينار الجزائري (الرسمي والسكوار). مجاني: ",
+      shareMsg: "أستعمل تطبيق صرف العملات لتحويل الأورو والدولار… إلى الدينار الجزائري (الرسمي والسكوار). مجاني: ",
       board: "الأسعار الرسمية اليوم (دج مقابل وحدة واحدة)",
       boardPar: "السكوار: شراء / بيع (دج مقابل وحدة واحدة)",
       buy: "شراء", sell: "بيع",
@@ -351,7 +351,7 @@ footer { font-size: 12px; color: var(--muted); display: flex; flex-direction: co
     document.documentElement.lang = S.lang;
     document.documentElement.dir = ar ? "rtl" : "ltr";
     $("tagline").textContent = t("tag");
-    $("appName").textContent = ar ? "DZ صرف العملات" : "DZ Change Devise";
+    $("appName").textContent = ar ? "صرف العملات" : "Change de devise";
     $("langBtn").textContent = ar ? "Français" : "العربية";
     $("mOff").textContent = t("off"); $("mPar").textContent = t("par");
     $("convTitle").textContent = t("conv");
@@ -505,7 +505,7 @@ footer { font-size: 12px; color: var(--muted); display: flex; flex-direction: co
   });
   $("copyBtn").addEventListener("click", function () {
     var r = resultText();
-    copyText(nf(r.amt, 2) + " " + S.from + " = " + nf(r.out, 2) + " " + S.to + " (" + mkLabel() + ") · DZ Change Devise");
+    copyText(nf(r.amt, 2) + " " + S.from + " = " + nf(r.out, 2) + " " + S.to + " (" + mkLabel() + ") · " + (S.lang === "ar" ? "صرف العملات" : "Change de devise"));
     adBreak(1200);
   });
   $("resetBtn").addEventListener("click", function () {
