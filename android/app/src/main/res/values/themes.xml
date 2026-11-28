@@ -1,0 +1,9 @@
+<resources>
+    <style name="Theme.DZChange" parent="Theme.AppCompat.Light.NoActionBar">
+        <item name="colorPrimary">#0B6B3A</item>
+        <item name="colorPrimaryDark">#0B6B3A</item>
+        <item name="android:statusBarColor">#0B6B3A</item>
+        <item name="android:windowBackground">@color/bg</item>
+    </style>
+    <color name="bg">#F3F7F3</color>
+</resources>
