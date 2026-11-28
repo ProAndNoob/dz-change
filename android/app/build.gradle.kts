@@ -44,7 +44,7 @@ android {
             if (keystore != null) {
                 storeFile = file(keystore)
                 storePassword = System.getenv("DZ_KEYSTORE_PASSWORD")
-                keyAlias = "dzchange"
+                keyAlias = System.getenv("DZ_KEY_ALIAS")?.takeIf { it.isNotBlank() } ?: "dzchange"
                 keyPassword = System.getenv("DZ_KEYSTORE_PASSWORD")
             }
         }

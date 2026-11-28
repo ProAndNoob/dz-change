@@ -20,8 +20,9 @@ jobs:
       run:
         working-directory: android
     env:
-      KEYSTORE_BASE64: ${{ secrets.DZ_KEYSTORE_BASE64 }}
-      DZ_KEYSTORE_PASSWORD: ${{ secrets.DZ_KEYSTORE_PASSWORD }}
+      # Noms DZ_KEYSTORE_* ou, à défaut, TVLIBRE_KEYSTORE_* (même rôle).
+      KEYSTORE_BASE64: ${{ secrets.DZ_KEYSTORE_BASE64 || secrets.TVLIBRE_KEYSTORE_BASE64 }}
+      DZ_KEYSTORE_PASSWORD: ${{ secrets.DZ_KEYSTORE_PASSWORD || secrets.TVLIBRE_KEYSTORE_PASSWORD }}
     steps:
       - uses: actions/checkout@v4
 
@@ -34,9 +35,19 @@ jobs:
 
       - name: Compiler l'APK
         run: |
+          echo "Clé (base64) : $([ -n "$KEYSTORE_BASE64" ] && echo présente || echo ABSENTE)"
+          echo "Mot de passe : $([ -n "$DZ_KEYSTORE_PASSWORD" ] && echo présent || echo ABSENT)"
+          if [ "${{ github.event_name }}" != "pull_request" ] && { [ -z "$KEYSTORE_BASE64" ] || [ -z "$DZ_KEYSTORE_PASSWORD" ]; }; then
+            echo "::error::Clé de signature ou mot de passe absent : l'APK publié doit être signé avec la clé de l'appli."
+            exit 1
+          fi
           if [ -n "$KEYSTORE_BASE64" ]; then
-            echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/dz.jks"
+            echo "$KEYSTORE_BASE64" | tr -d ' \r\n' | base64 -d > "$RUNNER_TEMP/dz.jks"
             export DZ_KEYSTORE="$RUNNER_TEMP/dz.jks"
+            # Nom (alias) de la clé lu dans le fichier : marche quelle que soit la clé fournie.
+            export DZ_KEY_ALIAS=$(keytool -list -keystore "$DZ_KEYSTORE" -storepass "$DZ_KEYSTORE_PASSWORD" | grep -i -m1 -E 'PrivateKeyEntry' | cut -d, -f1)
+            echo "Alias de la clé : $DZ_KEY_ALIAS"
+            [ -n "$DZ_KEY_ALIAS" ] || { echo "::error::Mot de passe incorrect pour cette clé."; exit 1; }
           else
             echo "::warning::Pas de clé de signature : APK signé avec une clé de test."
           fi
