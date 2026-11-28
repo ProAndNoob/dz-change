@@ -22,13 +22,14 @@ android {
         applicationId = "com.dzchange.devise"
         minSdk = 23
         targetSdk = 36
-        versionCode = 1
-        versionName = "1.0"
+        versionCode = 2
+        versionName = "1.1"
 
         // Publicité AdMob. Ce sont les identifiants de TEST de Google :
         // à remplacer par ceux du compte AdMob de sab avant la vraie publication.
         manifestPlaceholders["admobAppId"] = "ca-app-pub-3940256099942544~3347511713"
         buildConfigField("String", "ADMOB_BANNER_ID", "\"ca-app-pub-3940256099942544/9214589741\"")
+        buildConfigField("String", "ADMOB_INTERSTITIAL_ID", "\"ca-app-pub-3940256099942544/1033173712\"")
     }
 
     buildFeatures {
