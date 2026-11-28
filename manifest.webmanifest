@@ -1,6 +1,6 @@
 {
-  "name": "DZ Change Devise",
-  "short_name": "DZ Change",
+  "name": "Change de devise · صرف العملات",
+  "short_name": "Change de devise",
   "description": "Convertisseur de devises en dinar algérien : taux officiel et marché parallèle (Square).",
   "start_url": "./index.html",
   "scope": "./",

@@ -1,4 +1,4 @@
-# DZ Change Devise
+# Change de devise · صرف العملات
 
 Convertisseur de devises en dinar algérien : taux officiel et marché parallèle (Square).
 
